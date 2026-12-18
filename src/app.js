@@ -1,6 +1,6 @@
 // Page glue: scene picking, scrubbed copy hand-offs, sheet rise, shop grid, retail/team mode, quote form.
 import { createScene } from './scene.js';
-import { CATALOG, addToCart, cartCount } from '../assets/catalog.js';
+import { CATALOG, addToCart, cartCount, getQuotes, setQuotes, newId, today } from './catalog.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const html = document.documentElement, clamp = (x) => Math.min(1, Math.max(0, x)), ease = (t) => t * t * (3 - 2 * t);
@@ -35,7 +35,8 @@ $('#quote').addEventListener('submit', (e) => {
   const bad = ['org', 'name', 'email'].find((k) => !f[k].value.trim() || (k === 'email' && !f[k].checkValidity()));
   s.hidden = false;
   if (bad) { s.style.background = '#fdecec'; s.style.color = '#7f1d1d'; s.textContent = bad === 'email' ? 'Enter a valid email address so the team can reply.' : 'Add your ' + (bad === 'org' ? 'team or organisation' : 'name') + ' so the team knows who to quote.'; f[bad].focus(); return; }
-  s.style.background = ''; s.style.color = ''; s.textContent = 'Quote request ready. In the live site this goes to the DN6 sales desk.';
+  const q = { id: newId('Q'), date: today(), org: f.org.value.trim(), name: f.name.value.trim(), email: f.email.value.trim(), tel: f.tel.value.trim(), country: f.country.value.trim(), sport: 'Not stated', products: $$('#chips [aria-pressed="true"]').map((b) => b.textContent), qty: f.qty.value, need: '', file: '', note: f.note.value.trim(), designs: [], step: 0 };
+  setQuotes([q, ...getQuotes()]); location.href = '../shop/quote.html?sent=' + q.id;
 });
 
 const tick = () => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' }); }; tick(); setInterval(tick, 1000);

@@ -1,10 +1,14 @@
 {
   "private": true,
   "scripts": {
-    "build": "esbuild src/app.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=cinematic/app.min.js"
+    "build:3d": "esbuild src/app.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=cinematic/app.min.js",
+    "build:shop": "esbuild src/shop/main.js --bundle --minify --format=iife --target=es2020 --outfile=assets/shop.min.js",
+    "build": "npm run build:3d && npm run build:shop",
+    "test": "node tests/e2e.js"
   },
   "devDependencies": {
     "esbuild": "0.24.0",
-    "three": "0.160.0"
+    "three": "0.160.0",
+    "playwright-core": "1.48.2"
   }
 }

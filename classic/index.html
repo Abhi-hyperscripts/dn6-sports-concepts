@@ -15,9 +15,9 @@ body{background:#fff}
 .top{background:var(--navy);color:#fff;text-align:center;padding:9px 16px;font-size:13px}
 .hd{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
-.hd nav{display:flex;gap:30px;font-weight:600}
+.hd .wrap{flex-wrap:wrap}.hd nav{display:flex;gap:26px;font-weight:600}.hd .ico{border-color:var(--line);color:var(--text)}.hd .find input{background:var(--chalk);border-color:var(--line);color:var(--text)}.hd .find input::placeholder{color:#5a6079}.hd .find button{color:var(--text)}
 .hd img{height:46px;display:block}
-.hd .cart{border-color:var(--line);color:var(--text)}
+
 .hero{position:relative;background:var(--chalk);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0 0 0 52%;background:var(--navy);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
 .hero::after{content:"";position:absolute;top:-10%;bottom:-10%;left:calc(52% + 6px);width:22px;background:var(--gold);transform:skewX(-11.5deg);transform-origin:top}
@@ -46,16 +46,18 @@ body{background:#fff}
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .logos div{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;justify-content:center}
 .logos img{width:100%;max-width:540px;height:auto}
-@media (max-width:860px){.hd nav{display:none}.hero::before,.hero::after{display:none}.hero .pic img{height:300px}.teamband{padding:28px}.usp div{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:1180px){.hd nav,.hd .find{display:none}.hd.open nav,.hd.open .find{display:flex;flex-basis:100%;order:5}.hd.open nav{flex-direction:column;gap:0}.hd.open nav a{padding:12px 0;border-top:1px solid var(--line)}}
+@media (max-width:860px){.hero::before,.hero::after{display:none}.hero .pic img{height:300px}.teamband{padding:28px}.usp div{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 </head>
-<body>
+<body data-page="home" data-home="../classic/index.html">
 <div class="top">Custom sportswear made in Jaipur · Retail orders and team orders · Export enquiries welcome</div>
 <header class="hd"><div class="wrap">
   <a href="#top" aria-label="DN6 Sports, home"><img src="../assets/img/logo.png" alt="DN6 Sports"></a>
-  <nav aria-label="Main"><a href="../shop/collection.html">Collection</a><a href="#categories">Categories</a><a href="../shop/quote.html">Team orders</a><a href="#clients">Clients</a><a href="../shop/order.html">Track order</a></nav>
-  <div class="acts"><a class="cart" href="../shop/cart.html" aria-label="Cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h13l-1.5 9h-10z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="16" cy="20" r="1.3"/></svg><b id="cartN">0</b></a>
-  <a class="btn navy sm" href="../shop/quote.html">Request a quote</a></div>
+  <nav aria-label="Main" id="nav"><a href="../shop/collection.html">Collection</a><a href="#categories">Categories</a><a href="../shop/quote.html">Team orders</a><a href="../shop/size-guide.html">Size guide</a><a href="../shop/about.html">About</a><a href="../shop/contact.html">Contact</a></nav>
+  <form class="find" role="search" action="../shop/collection.html"><label class="sr" for="q">Search designs</label><input id="q" name="q" type="search" placeholder="Search colour or code"><button aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+  <div class="acts"><a class="ico" href="../shop/account.html" aria-label="Your account"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a><a class="ico" href="../shop/wishlist.html" aria-label="Wishlist"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="wishN" hidden>0</b></a><a class="ico" href="../shop/cart.html" aria-label="Cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h13l-1.5 9h-10z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="16" cy="20" r="1.3"/></svg><b id="cartN">0</b></a>
+  <a class="btn navy sm" href="../shop/quote.html">Request a quote</a><button class="ico burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 
 <main id="top">
@@ -101,21 +103,12 @@ body{background:#fff}
 
 <footer class="ftr"><div class="wrap">
   <div style="flex:1 1 300px"><div class="disp" style="font-size:clamp(56px,7vw,96px);color:#fff">DN6 Sports</div><div class="mono" style="color:var(--gold);margin-top:12px">Rise above all</div></div>
-  <div class="col"><b>Shop</b><a href="../shop/collection.html">Jersey collection 2026</a><a href="../shop/cart.html">Cart</a><a href="../shop/order.html">Track an order</a></div>
-  <div class="col"><b>Team desk</b><a href="../shop/quote.html">Request a quote</a><a href="../shop/collection.html?mode=team">Team pricing</a></div>
+  <div class="col"><b>Shop</b><a href="../shop/collection.html">Jersey collection 2026</a><a href="../shop/size-guide.html">Size guide</a><a href="../shop/wishlist.html">Wishlist</a><a href="../shop/order.html">Track an order</a></div>
+  <div class="col"><b>Team desk</b><a href="../shop/quote.html">Request a quote</a><a href="../shop/collection.html?mode=team">Team pricing</a><a href="../shop/about.html">About DN6</a><a href="../shop/contact.html">Contact</a><a href="../shop/help.html">Help</a></div>
   <address class="col"><b>Visit or write</b><span>H-632, 3rd Floor, Rachna Industries, Sitapura, Jaipur 302022</span><a href="mailto:dn6sports@gmail.com">dn6sports@gmail.com</a><span>Instagram @dn6sports</span></address>
   <div class="concept">Design concept for DN6 Sports. Prices shown are placeholders.</div>
 </div></footer>
 
-<script type="module">
-import { CATALOG, cartCount } from '../assets/catalog.js';
-sessionStorage.setItem('dn6home', '../classic/index.html');
-document.getElementById('cartN').textContent = cartCount();
-const CATS = ['Training kit', 'Match kit', 'Travel polo', 'Training bottoms', 'Match lower', 'Tracksuit / Hoodie', 'Jumper & jacket', 'Women teamwear', 'Cricket collection', 'Football collection', 'Basketball collection', 'Kit bag', 'Backpack', 'Shoe bag', 'Team accessories', 'Socks'];
-document.getElementById('cats').innerHTML = CATS.map((c) => `<a href="../shop/collection.html">${c}<span aria-hidden="true">→</span></a>`).join('');
-document.getElementById('grid').innerHTML = CATALOG.slice(0, 8).map((c) => `<a class="tile" href="../shop/product.html?code=${c[0]}">
-  <span class="pan"><span class="num" aria-hidden="true">${c[0]}</span><span class="flip"><img loading="lazy" src="../assets/img/f${c[0]}.webp" alt="Jersey code ${c[0]}, ${c[1]}"><img class="bk" loading="lazy" src="../assets/img/b${c[0]}.webp" alt=""></span></span>
-  <span class="meta"><span><small>CODE-${c[0]}</small><strong>${c[1]}</strong></span><span class="price">₹${c[2]}</span></span></a>`).join('');
-</script>
+<script defer src="../assets/shop.min.js"></script>
 </body>
 </html>
